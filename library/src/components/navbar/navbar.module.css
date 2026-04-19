@@ -1,0 +1,156 @@
+.navContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  z-index: 1030;
+  background-color: rgb(54, 196, 209) !important;
+  color: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem 1rem;
+}
+
+/* ensure links/buttons are visible on the colored background */
+.navContainer .navbar-brand,
+.navContainer .nav-link,
+.navContainer .navbar-nav .nav-link,
+.navContainer .dropdown-item {
+  color: #fff !important;
+}
+
+/* make toggler visible on colored background */
+.navContainer .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.navContainer .navbar-toggler-icon {
+  filter: invert(1) brightness(2);
+}
+
+/* User section styling */
+.userSection {
+  padding: 0.75rem 1rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.userInfo {
+  text-align: right;
+}
+
+.userName {
+  font-weight: bold;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.userEmail {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* Dropdown menu for logout */
+.dropdownContainer {
+  position: relative;
+}
+
+.dropdownToggle {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.dropdownToggle:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: #fff;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 150px;
+  margin-top: 0.5rem;
+  z-index: 1000;
+}
+
+.logoutBtn {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: #dc3545;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  border-radius: 6px;
+}
+
+.logoutBtn:hover {
+  background-color: #f8f9fa;
+  color: #c82333;
+}
+
+.logoutBtn:first-child {
+  border-radius: 6px 6px 0 0;
+}
+
+.logoutBtn:last-child {
+  border-radius: 0 0 6px 6px;
+}
+
+/* Cart Icon and Badge */
+.cartLink {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  margin: 0 0.5rem;
+}
+
+.cartIcon {
+  position: relative;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cartIcon:hover {
+  transform: scale(1.1);
+}
+
+.cartBadge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #ff4757;
+  color: #fff;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border: 2px solid rgb(54, 196, 209);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}

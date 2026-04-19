@@ -1,0 +1,83 @@
+.aboutContainer {
+    padding: 120px 20px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 80vh;
+}
+
+.aboutHeader {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.aboutHeader h1 {
+    font-size: 3rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-family: var(--font-heading);
+}
+
+.aboutHeader p {
+    font-size: 1.2rem;
+    color: #7f8c8d;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.teamSection {
+    margin-top: 80px;
+}
+
+.teamSection h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #2c3e50;
+    font-family: var(--font-heading);
+}
+
+.teamGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.teamMember {
+    background: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    border: 1px solid #eee;
+}
+
+.teamMember:hover {
+    transform: translateY(-10px);
+}
+
+.memberAvatar {
+    width: 100px;
+    height: 100px;
+    background: #36C4D1;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: white;
+}
+
+.teamMember h3 {
+    font-size: 1.4rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-family: var(--font-heading);
+}
+
+.teamMember p {
+    color: #7f8c8d;
+    font-size: 1rem;
+}

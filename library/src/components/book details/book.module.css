@@ -1,0 +1,162 @@
+.bookDetailsContainer {
+  padding: 100px 20px 40px 20px;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.bookContainer {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  padding-top: 100px;
+  /* space for fixed navbar */
+}
+
+.bookContent {
+  display: flex;
+  flex-direction: row;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.bookCover {
+  flex: 0 0 300px;
+}
+
+.bookCover img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  object-fit: cover;
+}
+
+.bookDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.bookTitle {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #212529;
+  margin: 0;
+  font-family: var(--font-heading);
+}
+
+.bookAuthor {
+  font-size: 1.2rem;
+  color: #6c757d;
+  margin: 0;
+}
+
+.bookRating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stars {
+  font-size: 1.5rem;
+  color: #ffc107;
+}
+
+.ratingText {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.bookPrice {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #28a745;
+  margin: 0;
+}
+
+.bookDescription {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #495057;
+}
+
+.bookMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 1px solid #dee2e6;
+  border-bottom: 1px solid #dee2e6;
+  padding: 1rem 0;
+}
+
+.metaItem {
+  display: flex;
+  gap: 1rem;
+}
+
+.metaLabel {
+  font-weight: bold;
+  color: #212529;
+  min-width: 120px;
+}
+
+.bookActions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btnAddCart,
+.btnWishlist {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.btnAddCart {
+  flex: 1;
+  min-width: 150px;
+}
+
+.btnAddCart:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btnWishlist {
+  flex: 1;
+  min-width: 150px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .bookContent {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .bookCover {
+    flex: 0 0 250px;
+    margin: 0 auto;
+  }
+
+  .bookTitle {
+    font-size: 1.8rem;
+  }
+
+  .bookPrice {
+    font-size: 1.5rem;
+  }
+
+  .bookActions {
+    flex-direction: column;
+  }
+
+  .btnAddCart,
+  .btnWishlist {
+    width: 100%;
+  }
+}

@@ -1,0 +1,72 @@
+BACKEND WORKFLOW EXPLANATION
+============================
+
+This document explains how the backend files work together to create a functioning system.
+
+1. STARTUP PHASE (The Launch Sequence)
+--------------------------------------
+File: backend/server.js
+- The server starts by running "node server.js".
+- It immediately calls "initializeMongoDB()" from the backend/models/User.js file.
+- It WAITS for the database to connect successfully.
+- ONLY AFTER the database is ready, the server starts listening on Port 5000.
+
+2. STORAGE LAYER (The Database)
+-------------------------------
+File: backend/models/User.js
+- This file acts as the bridge to MongoDB.
+- It sets up a "unique index" on emails to prevent duplicate accounts.
+- It provides tools (functions) like createUser and findUserByEmail.
+- These tools are used by other files to save and retrieve data.
+
+3. SECURITY LAYER (Tokens & Encryption)
+---------------------------------------
+File: backend/middleware/auth.js
+- This file handles JWT (JSON Web Tokens).
+- generateToken: Creates a secure "ID card" for a user when they log in.
+- verifyToken: Checks if a user's ID card is valid before letting them see private data.
+- It uses a secret key (JWT_SECRET) to make sure tokens cannot be faked.
+
+4. LOGIC LAYER (The Router)
+---------------------------
+File: backend/routes/auth.js
+- This file handles incoming user requests to "/api/auth/register" and "/api/auth/login".
+- REGISTER WORKFLOW:
+    a. Receives user data (name, email, password).
+    b. Validates that the data is correct.
+    c. Hashes the password using "bcrypt" (Encryption).
+    d. Tells the Storage Layer (User.js) to save the user.
+    e. Returns a success message and a Token.
+- LOGIN WORKFLOW:
+    a. Receives email and password.
+    b. Tells the Storage Layer to find the user by email.
+    c. Compares the typed password with the encrypted one in the database.
+    d. If they match, it gives the user a secure Token.
+
+5. DATA PASSING TO FRONTEND (The Communication)
+---------------------------------------------
+File: backend/routes/auth.js (using res.json)
+- The backend communicates with the frontend using JSON (JavaScript Object Notation).
+- Sending Data: Once the backend finished a task (like logging in), it uses "res.json({...})".
+- Example Response:
+    {
+      "success": true,
+      "token": "eyJhbG...",
+      "user": { "id": "123", "name": "Atef" }
+    }
+- HTTP Status Codes:
+    a. 200/201: Success (Everything went well).
+    b. 400/401: Client Error (Wrong password or missing data).
+    c. 500: Server Error (The database or code crashed).
+- Frontend Reception:
+    a. The frontend "requests" data using "fetch" or "axios".
+    b. It "waits" for the JSON response.
+    c. It saves the "token" in LocalStorage so the user stays logged in.
+
+SUMMARY FLOW CHART
+------------------
+[Frontend (UI)] <-> [server.js] <-> [routes/auth.js] <-> [models/User.js] <-> [MongoDB]
+        ^                                  |
+        |                           [middleware/auth.js]
+        |                           (Security Check)
+        +---(JSON Response)----------------+
